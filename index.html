@@ -256,12 +256,14 @@ main{max-width:1920px;width:100%;gap:8px;padding:8px 12px}.workspace{grid-templa
  .filters #filterReset{grid-column:3}
 }
 .item-card{position:relative;display:grid;min-width:0;min-height:0}
-.item-card .item{width:100%;height:100%;min-width:0;display:flex}
+/* Identical card geometry regardless of whether a set action is present. */
+.item-card .item{--card-icon-size:clamp(33px,5.2vh,56px);width:100%;height:100%;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(13px,1fr) var(--card-icon-size) minmax(26px,1fr);align-content:center;justify-items:center;justify-content:stretch;gap:2px;padding:4px 3px 24px}
+.item-card .item .mode-tag{align-self:end}
+.item-card .item .itemname{align-self:start;min-width:0;width:100%;text-align:center}
+.item-card .item img,.item-card .item .placeholder{width:var(--card-icon-size);height:var(--card-icon-size);align-self:center}
 .avatar-mode-badge{position:absolute;top:4px;left:4px;display:grid;place-items:center;width:17px;height:17px;border:1px solid #fff;border-radius:50%;background:#23789d;color:#fff;font-size:11px;font-weight:800;line-height:1;box-shadow:0 0 0 1px #257ca6,0 1px 3px #153e5b30;pointer-events:none;z-index:1}
 .item.avatar-stat .mode-tag{padding-left:19px;padding-right:2px}
 .slot .avatar-mode-badge{width:14px;height:14px;top:3px;left:3px;font-size:9px}
-.item-card.has-set .item{padding-bottom:24px;gap:2px}
-.item-card.has-set .item img,.item-card.has-set .item .placeholder{width:clamp(33px,5.2vh,56px);height:clamp(33px,5.2vh,56px)}
 .set-equip-button{position:absolute;right:4px;bottom:4px;z-index:2;max-width:calc(100% - 8px);height:19px;line-height:1;padding:2px 6px;border:1px solid #7197c3;border-radius:4px;background:#e0ecfb;color:#244d80;font-size:10px;font-weight:700;white-space:nowrap}
 .set-equip-button:hover{background:#cce1fb;border-color:#377ac2}
 .set-equip-button.active-set{background:#e1f4d7;color:#2d6939;border-color:#82ae79}
@@ -271,7 +273,7 @@ main{max-width:1920px;width:100%;gap:8px;padding:8px 12px}.workspace{grid-templa
 .set-choice:hover:not(:disabled){background:#e2efff}
 .set-choice:disabled{opacity:.7;cursor:not-allowed}
 .set-choice-note{font-size:12px;color:#a33e39;overflow-wrap:anywhere}
-@media(max-width:1499px){.item-card.has-set .item img,.item-card.has-set .item .placeholder{width:38px;height:38px}}
+@media(max-width:1499px){.item-card .item{--card-icon-size:36px}}
 
 
 /* V0.64: target-mode tabs, reversible set actions, and named browser-local presets. */
@@ -306,7 +308,7 @@ button.equip-title:focus-visible{outline:2px solid #f2b649;outline-offset:2px}
 .preset-controls button:disabled{opacity:.45;cursor:default}
 @media(max-width:520px){.preset-slots{grid-template-columns:repeat(5,minmax(0,1fr))}.preset-controls button{padding-inline:4px}.preset-slot .preset-name{font-size:10px}}
 
-</style></head><body><header><div><strong>테일즈런너 세팅 계산기</strong><br><small>한국 서버 · 아이템 및 능력치 시뮬레이터</small></div><div class="header-tools"><small id="dbinfo"></small><small class="version-label" title="수동 조합 테스트판 · 세트 효과 자동 적용 · 길드 스킬 포함 · 이미지 미등록 아이템은 임시 아이콘 표시">v0.64</small></div></header><main>
+</style></head><body><header><div><strong>테일즈런너 세팅 계산기</strong><br><small>한국 서버 · 아이템 및 능력치 시뮬레이터</small></div><div class="header-tools"><small id="dbinfo"></small><small class="version-label" title="수동 조합 테스트판 · 세트 효과 자동 적용 · 길드 스킬 포함 · 이미지 미등록 아이템은 임시 아이콘 표시">v0.65</small></div></header><main>
 <div class="workspace"><div class="leftpane">
 <section class="card topgrid"><div><h2>최종 기본 스탯</h2><div id="baseResult"></div></div><div><div class="head"><h2>캐릭터 스탯</h2><strong id="baseBudget"></strong></div><div id="baseInputs" class="basegrid" title="각 1~6 · 합계 15"></div></div></section>
 <section class="card sp-panel"><div class="head sp-title"><span>스탯 설정</span><div class="sp-header-actions"><strong id="spBudget" class="skill-aux"></strong><button class="secondary" id="spReset" title="세 탭의 SP를 모두 초기화">SP 초기화</button></div></div><div id="spTabs" class="section-tabs" aria-label="스탯 설정 분류"></div><div id="spBody" class="skill-body"><h3>메인 스탯</h3><div class="spgrid" id="mainSP"></div><h3>서브 스탯</h3><div class="spgrid sub" id="subSP"></div></div></section><section class="card guild-panel"><div class="head"><h2>길드 스킬</h2><div class="guild-actions skill-aux" id="guildActions"><button class="secondary" id="guildReset" title="현재 길드 스킬 탭만 초기화">길드 스킬 초기화</button><button class="secondary" id="guildMax" title="현재 길드 스킬 탭만 최대 단계로 설정">길드 스킬 최대</button></div></div><div id="guildTabs" class="section-tabs" aria-label="길드 스킬 분류"></div><div id="guildBody" class="skill-body"><div id="guildSkills" class="guildgrid"></div></div></section></div><div class="centerpane"><section class="card char-panel" aria-label="캐릭터 선택 창"><div class="char-head"><div id="charTabs" class="char-tabs"></div></div><div id="charGrid" class="char-grid"></div></section><div class="setup-share" aria-label="템세팅 공유"><span id="shareStatus" class="share-status" role="status" aria-live="polite"></span><button id="loadSetup" type="button">템세팅 불러오기</button><button id="copySetup" type="button">템세팅 복사하기</button></div><section class="equipgrid"><div class="equip-side"><div class="extra reset-area"><button id="reset" type="button" class="setup-reset" title="장착 아이템만 모두 해제합니다. 캐릭터, 기본 스탯, SP 및 길드 스킬은 유지됩니다.">현재 세팅 초기화</button></div><button id="avatarModeTab" type="button" class="equip-title" aria-pressed="false" title="마이룸 아이템 장착 대상: 아바타">아바타</button><small id="avatarCount"></small><div id="avatar" class="slotgrid"></div></div><div class="center-info"><div id="abilityBubble" class="ability-bubble" aria-live="polite"></div><div class="results"><div class="head"><div class="result-switches"><label class="period-switch" title="한국 날짜 기준 유효한 기간제 능력치만 포함"><input type="checkbox" id="periodToggle" checked> 기간제 적용</label><label class="period-switch inactive-switch" title="0인 수치와 미적용 Boolean 능력치까지 표시"><input type="checkbox" id="showInactiveToggle"> 미적용 보이기</label></div></div><div id="resultTabs" class="section-tabs" aria-label="최종 능력치 분류"></div><div id="result" class="ability-list" aria-live="polite"></div><div id="abilityPages" class="ability-pages"></div><section class="active-set-panel" aria-label="적용되고 있는 세트 능력치"><div class="set-panel-head"><h2>적용되고 있는 세트 능력치</h2><small id="activeSetCount"></small></div><div id="activeSetList" class="active-set-list" aria-live="polite" tabindex="0"></div></section></div></div><div class="equip-side"><div class="extra" id="extras"></div><button id="characterModeTab" type="button" class="equip-title" aria-pressed="true" title="마이룸 아이템 장착 대상: 캐릭터">캐릭터</button><small id="charCount"></small><div id="character" class="slotgrid"></div></div></section>
