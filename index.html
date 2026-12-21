@@ -318,10 +318,54 @@ button.equip-title:focus-visible{outline:2px solid #f2b649;outline-offset:2px}
  .item-card .item{--card-icon-size:40px;padding:3px;grid-template-rows:minmax(0,1fr) var(--card-icon-size) minmax(0,1fr);align-content:stretch}
 }
 
-</style></head><body><header><div><strong>테일즈런너 세팅 계산기</strong><br><small>한국 서버 · 아이템 및 능력치 시뮬레이터</small></div><div class="header-tools"><small id="dbinfo"></small><small class="version-label" title="수동 조합 테스트판 · 세트 효과 자동 적용 · 길드 스킬 포함 · 이미지 미등록 아이템은 임시 아이콘 표시">v0.66</small></div></header><main>
+/* V0.67: independent three-position item actions and delayed My Room tooltip. */
+.item-actions{position:absolute;left:4px;right:4px;bottom:4px;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;height:19px;pointer-events:none}
+.item-actions button{position:static;width:100%;max-width:none;min-width:0;height:19px;line-height:1;padding:2px 0;border:1px solid #7197c3;border-radius:4px;background:#e0ecfb;color:#244d80;font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:-.15px;pointer-events:auto}
+.item-actions .item-equip-button{grid-column:1;background:#e0edfc;color:#244d80}
+.item-actions .set-equip-button{grid-column:2}
+.item-actions .item-release-button{grid-column:3;background:#f5e8e8;border-color:#c3999a;color:#943f46}
+.item-actions button:hover:not(:disabled){filter:brightness(.94)}
+.item-actions button:disabled{opacity:.48;cursor:default;filter:none}
+.item-actions .set-equip-button.active-set{background:linear-gradient(#e98989,#bc4b51);border-color:#aa424a;color:#fff}
+.item-actions button:focus-visible{outline:2px solid #f2b649;outline-offset:1px}
+@media(min-width:1100px) and (max-width:1299px){.items{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(120px,auto)}}
+@media(min-width:1100px) and (max-width:1499px){.item-actions button{font-size:9px;letter-spacing:-.2px}}
+@media(max-width:1099px){
+ .item-card .item{padding:24px 3px}
+ .item-actions button{font-size:10px}
+}
+@media(max-width:520px){.items{grid-auto-rows:172px}}
+@keyframes item-tip-reveal{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.item-tooltip:not([hidden]){animation:item-tip-reveal .18s ease-out both}
+@media(prefers-reduced-motion:reduce){.item-tooltip:not([hidden]){animation:none}}
+
+/* V0.68: equal-width actions, used-state label, and switchable result panel. */
+.item-actions .item-equip-button.in-use:disabled{opacity:1;background:#dcebd9;color:#426b3e;border-color:#99b99a;font-weight:700}
+.item-card .item.equipped{cursor:default}
+.item-actions .set-equip-button{font-size:clamp(8px,.57vw,10px);letter-spacing:-.35px}
+@media(min-width:1100px) and (max-width:1499px){
+ .item-actions .set-equip-button{font-size:8px;letter-spacing:-.5px}
+}
+@media(min-width:1100px) and (max-width:1499px){.items{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(120px,auto)}}
+@media(max-width:520px){.item-actions .set-equip-button{font-size:9px;letter-spacing:-.3px}}
+.results .head .set-only-toggle{border:1px solid #7089a8;border-radius:4px;background:#2d465f;color:#dcecff;padding:2px 5px;line-height:1.2;font-size:10px;white-space:nowrap;font-weight:650}
+.results .head .set-only-toggle[aria-pressed="true"]{background:#d2e9c5;border-color:#8cbb7c;color:#315d35}
+.results .head .set-only-toggle:hover{filter:brightness(1.12)}
+.results .head .set-only-toggle:focus-visible{outline:2px solid #ffe6a1;outline-offset:1px}
+#resultTabs[hidden]{display:none}
+.center-info .ability-list{flex:1 1 0;min-height:0;overflow-y:auto}
+.center-info .ability-row.set-heading{color:#b8e5ac;font-weight:750;border-bottom:1px solid #42566c}
+.center-info .ability-row.set-heading:not(:first-child){margin-top:4px}
+.center-info .ability-row.set-empty{color:#a9bbcf}
+.center-info .ability-row.set-summary{color:#b9cbe1;font-size:.88em}
+.set-choice:not(.release-set) small{color:#315b89;font-weight:700}
+.set-choice .set-choice-name{min-width:0;overflow-wrap:anywhere}
+.set-choice .set-choice-meta{flex:none;display:grid;gap:2px;text-align:right}
+@media(max-width:520px){.results .head .result-switches{gap:4px;justify-content:flex-end}.results .head .set-only-toggle{font-size:9px;padding:2px 3px}}
+</style></head><body><header><div><strong>테일즈런너 세팅 계산기</strong><br><small>한국 서버 · 아이템 및 능력치 시뮬레이터</small></div><div class="header-tools"><small id="dbinfo"></small><small class="version-label" title="수동 조합 테스트판 · 세트 효과 자동 적용 · 길드 스킬 포함 · 이미지 미등록 아이템은 임시 아이콘 표시">v0.68</small></div></header><main>
 <div class="workspace"><div class="leftpane">
 <section class="card topgrid"><div><h2>최종 기본 스탯</h2><div id="baseResult"></div></div><div><div class="head"><h2>캐릭터 스탯</h2><strong id="baseBudget"></strong></div><div id="baseInputs" class="basegrid" title="각 1~6 · 합계 15"></div></div></section>
-<section class="card sp-panel"><div class="head sp-title"><span>스탯 설정</span><div class="sp-header-actions"><strong id="spBudget" class="skill-aux"></strong><button class="secondary" id="spReset" title="세 탭의 SP를 모두 초기화">SP 초기화</button></div></div><div id="spTabs" class="section-tabs" aria-label="스탯 설정 분류"></div><div id="spBody" class="skill-body"><h3>메인 스탯</h3><div class="spgrid" id="mainSP"></div><h3>서브 스탯</h3><div class="spgrid sub" id="subSP"></div></div></section><section class="card guild-panel"><div class="head"><h2>길드 스킬</h2><div class="guild-actions skill-aux" id="guildActions"><button class="secondary" id="guildReset" title="현재 길드 스킬 탭만 초기화">길드 스킬 초기화</button><button class="secondary" id="guildMax" title="현재 길드 스킬 탭만 최대 단계로 설정">길드 스킬 최대</button></div></div><div id="guildTabs" class="section-tabs" aria-label="길드 스킬 분류"></div><div id="guildBody" class="skill-body"><div id="guildSkills" class="guildgrid"></div></div></section></div><div class="centerpane"><section class="card char-panel" aria-label="캐릭터 선택 창"><div class="char-head"><div id="charTabs" class="char-tabs"></div></div><div id="charGrid" class="char-grid"></div></section><div class="setup-share" aria-label="템세팅 공유"><span id="shareStatus" class="share-status" role="status" aria-live="polite"></span><button id="loadSetup" type="button">템세팅 불러오기</button><button id="copySetup" type="button">템세팅 복사하기</button></div><section class="equipgrid"><div class="equip-side"><div class="extra reset-area"><button id="reset" type="button" class="setup-reset" title="장착 아이템만 모두 해제합니다. 캐릭터, 기본 스탯, SP 및 길드 스킬은 유지됩니다.">현재 세팅 초기화</button></div><button id="avatarModeTab" type="button" class="equip-title" aria-pressed="false" title="마이룸 아이템 장착 대상: 아바타">아바타</button><small id="avatarCount"></small><div id="avatar" class="slotgrid"></div></div><div class="center-info"><div id="abilityBubble" class="ability-bubble" aria-live="polite"></div><div class="results"><div class="head"><div class="result-switches"><label class="period-switch" title="한국 날짜 기준 유효한 기간제 능력치만 포함"><input type="checkbox" id="periodToggle" checked> 기간제 적용</label><label class="period-switch inactive-switch" title="0인 수치와 미적용 Boolean 능력치까지 표시"><input type="checkbox" id="showInactiveToggle"> 미적용 보이기</label></div></div><div id="resultTabs" class="section-tabs" aria-label="최종 능력치 분류"></div><div id="result" class="ability-list" aria-live="polite"></div><div id="abilityPages" class="ability-pages"></div><section class="active-set-panel" aria-label="적용되고 있는 세트 능력치"><div class="set-panel-head"><h2>적용되고 있는 세트 능력치</h2><small id="activeSetCount"></small></div><div id="activeSetList" class="active-set-list" aria-live="polite" tabindex="0"></div></section></div></div><div class="equip-side"><div class="extra" id="extras"></div><button id="characterModeTab" type="button" class="equip-title" aria-pressed="true" title="마이룸 아이템 장착 대상: 캐릭터">캐릭터</button><small id="charCount"></small><div id="character" class="slotgrid"></div></div></section>
+<section class="card sp-panel"><div class="head sp-title"><span>스탯 설정</span><div class="sp-header-actions"><strong id="spBudget" class="skill-aux"></strong><button class="secondary" id="spReset" title="세 탭의 SP를 모두 초기화">SP 초기화</button></div></div><div id="spTabs" class="section-tabs" aria-label="스탯 설정 분류"></div><div id="spBody" class="skill-body"><h3>메인 스탯</h3><div class="spgrid" id="mainSP"></div><h3>서브 스탯</h3><div class="spgrid sub" id="subSP"></div></div></section><section class="card guild-panel"><div class="head"><h2>길드 스킬</h2><div class="guild-actions skill-aux" id="guildActions"><button class="secondary" id="guildReset" title="현재 길드 스킬 탭만 초기화">길드 스킬 초기화</button><button class="secondary" id="guildMax" title="현재 길드 스킬 탭만 최대 단계로 설정">길드 스킬 최대</button></div></div><div id="guildTabs" class="section-tabs" aria-label="길드 스킬 분류"></div><div id="guildBody" class="skill-body"><div id="guildSkills" class="guildgrid"></div></div></section></div><div class="centerpane"><section class="card char-panel" aria-label="캐릭터 선택 창"><div class="char-head"><div id="charTabs" class="char-tabs"></div></div><div id="charGrid" class="char-grid"></div></section><div class="setup-share" aria-label="템세팅 공유"><span id="shareStatus" class="share-status" role="status" aria-live="polite"></span><button id="loadSetup" type="button">템세팅 불러오기</button><button id="copySetup" type="button">템세팅 복사하기</button></div><section class="equipgrid"><div class="equip-side"><div class="extra reset-area"><button id="reset" type="button" class="setup-reset" title="장착 아이템만 모두 해제합니다. 캐릭터, 기본 스탯, SP 및 길드 스킬은 유지됩니다.">현재 세팅 초기화</button></div><button id="avatarModeTab" type="button" class="equip-title" aria-pressed="false" title="마이룸 아이템 장착 대상: 아바타">아바타</button><small id="avatarCount"></small><div id="avatar" class="slotgrid"></div></div><div class="center-info"><div id="abilityBubble" class="ability-bubble" aria-live="polite"></div><div class="results"><div class="head"><div class="result-switches"><label class="period-switch" title="한국 날짜 기준 유효한 기간제 능력치만 포함"><input type="checkbox" id="periodToggle" checked> 기간제 적용</label><label class="period-switch inactive-switch" title="0인 수치와 미적용 Boolean 능력치까지 표시"><input type="checkbox" id="showInactiveToggle"> 미적용 보이기</label><button type="button" id="setOnlyToggle" class="set-only-toggle" aria-pressed="false">세트 능력치만 표시</button></div></div><div id="resultTabs" class="section-tabs" aria-label="최종 능력치 분류"></div><div id="result" class="ability-list" aria-live="polite"></div><div id="abilityPages" class="ability-pages"></div></div></div><div class="equip-side"><div class="extra" id="extras"></div><button id="characterModeTab" type="button" class="equip-title" aria-pressed="true" title="마이룸 아이템 장착 대상: 캐릭터">캐릭터</button><small id="charCount"></small><div id="character" class="slotgrid"></div></div></section>
 <section class="saved-setups" aria-label="세팅 저장 슬롯">
  <div class="saved-slots-head"><b>세팅 슬롯</b><span id="presetStatus" role="status" aria-live="polite"></span></div>
  <div id="presetSlots" class="preset-slots" aria-label="저장 슬롯 선택"></div>
@@ -504,7 +548,17 @@ function selectClothingMode(mode){
 }
 $('avatarModeTab').onclick=()=>selectClothingMode('아바타');
 $('characterModeTab').onclick=()=>selectClothingMode('캐릭터');
-function choose(i){const mode=targetModeFor(i);if((active&&i.slot!==active.slot)||!validMode(i,mode)||!genderOK(i,state().characterId))return;let p=state(),entry={id:i.id,mode};if(p.equipped.some(e=>e.id===i.id&&e.mode===mode)){p.equipped=p.equipped.filter(e=>!(e.id===i.id&&e.mode===mode));render();return;}p.equipped=p.equipped.filter(e=>!conflict(entry,e));p.equipped.push(entry);render();}
+function choose(i,action='toggle'){
+ const mode=targetModeFor(i),p=state(),entry={id:i.id,mode};
+ if((active&&i.slot!==active.slot)||!validMode(i,mode))return;
+ const equipped=p.equipped.some(e=>e.id===i.id&&e.mode===mode);
+ if(action==='release'||(action==='toggle'&&equipped)){
+  if(equipped){p.equipped=p.equipped.filter(e=>!(e.id===i.id&&e.mode===mode));render();}
+  return;
+ }
+ if(equipped||!genderOK(i,p.characterId))return;
+ p.equipped=p.equipped.filter(e=>!conflict(entry,e));p.equipped.push(entry);render();
+}
 function setPlan(r,p=state()){
  const members=[];
  if(!r.ids.length)return {error:'등록된 세트 구성품이 없음.'};
@@ -538,23 +592,25 @@ function releaseWholeSet(r){
  render();
  $('selectionHint').textContent=(byId[r.id]?.name||r.id)+' · 세트 해제 완료';
 }
-function openSetDialog(rules,error='',release=false){
- hideItemTip();hideCharTip();const root=clear('setEquipChoices');
- $('setEquipTitle').textContent=release?'세트 해제':'세트 착용';
- $('setEquipMessage').textContent=error||(release?'해제할 세트를 선택하세요.':rules.length>1?'착용할 세트를 선택하세요.':'세트 구성품을 확인하세요.');
- for(const r of rules){
-  const plan=release?{}:setPlan(r),b=btn('',()=>release?releaseWholeSet(r):equipWholeSet(r),'set-choice'+(release?' release-set':''),!!plan.error);
-  b.append(el('span','',byId[r.id]?.name||r.id),el('small','',release?'세트 해제':(r.mode||'아이템별 모드')+' · '+r.ids.length+'개'));
-  root.append(b);
+function openSetDialog(rules,error=''){
+ hideItemTip();hideCharTip();const root=clear('setEquipChoices'),onIds=new Set(activeSets());
+ const hasOn=rules.some(r=>onIds.has(r.id)),hasOff=rules.some(r=>!onIds.has(r.id));
+ $('setEquipTitle').textContent=hasOn&&hasOff?'세트 선택':hasOn?'세트 해제':'세트 착용';
+ $('setEquipMessage').textContent=error||(hasOn&&hasOff?'착용하거나 해제할 세트를 선택하세요.':hasOn?'해제할 세트를 선택하세요.':rules.length>1?'착용할 세트를 선택하세요.':'세트 구성품을 확인하세요.');
+ for(const r of [...rules].sort((a,b)=>b.ids.length-a.ids.length||byId[a.id].name.localeCompare(byId[b.id].name,'ko'))){
+  const on=onIds.has(r.id),plan=on?{}:setPlan(r);
+  const b=btn('',()=>on?releaseWholeSet(r):equipWholeSet(r),'set-choice'+(on?' release-set':''),!!plan.error);
+  const label=el('span','set-choice-name',byId[r.id]?.name||r.id),meta=el('span','set-choice-meta');
+  meta.append(el('small','', (r.mode||'아이템별 모드')+' · '+r.ids.length+'개'),el('small','',on?'세트 해제':'세트 착용'));
+  b.setAttribute('aria-label',(byId[r.id]?.name||r.id)+' '+(on?'세트 해제':'세트 착용'));
+  b.append(label,meta);root.append(b);
   if(plan.error)root.append(el('div','set-choice-note',plan.error));
  }
  if(!$('setEquipDialog').open)$('setEquipDialog').showModal();
 }
 function chooseWholeSet(i){
- const rules=itemSets(i),activeIds=new Set(activeSets()),on=rules.filter(r=>activeIds.has(r.id));hideItemTip();
- if(on.length===1)releaseWholeSet(on[0]);
- else if(on.length>1)openSetDialog(on,'',true);
- else if(rules.length===1)equipWholeSet(rules[0]);
+ const rules=itemSets(i),activeIds=new Set(activeSets());hideItemTip();
+ if(rules.length===1){const r=rules[0];if(activeIds.has(r.id))releaseWholeSet(r);else equipWholeSet(r);}
  else if(rules.length>1)openSetDialog(rules);
 }
 $('setEquipClose').onclick=()=>$('setEquipDialog').close();
@@ -574,9 +630,14 @@ function renderStatFilter(){
 function resetPickerFilters(){active=null;selectedPart='';page=1;statFilterCategory='달리기';for(const id of ['search','modeFilter','gradeFilter'])$(id).value='';renderStatFilter();renderEquip();renderPicker();}
 function setupFilters(){fillSelect('modeFilter','전체 모드',['캐릭터','아바타','쥬얼리','심볼','어빌리티','기타']);fillSelect('gradeFilter','전체 등급',[...gradeOrder,['__none','등급 없음']]);renderStatFilter();}
 function openPicker(mode,slot){if(clothingModes.has(mode))targetClothingMode=mode;active={mode,slot};selectedPart=slot;$('modeFilter').value='';$('gradeFilter').value='';$('statFilter').value='';$('search').value='';page=1;renderEquip();renderPicker();if(window.innerWidth<=850)$('categoryTabs').scrollIntoView({block:'nearest'});}
-function renderPicker(){hideItemTip();let root=clear('items'),q=$('search').value.trim().toLowerCase(),slot=selectedPart,mode=$('modeFilter').value,grade=$('gradeFilter').value,stat=$('statFilter').value,score=i=>{const v=raw(itemStats(i),stat);return rageAreaFlags.has(stat)?Number(rageAreaActive(v)):v;};let list=items.filter(i=>(!active||validMode(i,active.mode))&&(!slot||i.slot===slot)&&(!mode||(mode==='기타'?i.slot===miscSlot||equipmentMode(i)==='기타':equipmentMode(i)===mode))&&(!grade||(grade==='__none'?!i.grade:i.grade===grade))&&(!stat||score(i)>0)&&(!q||(i.name+' '+i.id).toLowerCase().includes(q)));list.sort((a,b)=>(stat?score(b)-score(a):0)||b.id.localeCompare(a.id,undefined,{numeric:true}));let count=list.length,max=Math.max(1,Math.ceil(count/16));pickerMax=max;page=Math.min(max,Math.max(1,page));$('pickerCount').textContent=count+'개 아이템';$('pickerTitle').textContent=(slot?slot+' 장비':'전체 아이템')+' · '+(mode||'전체 모드');$('selectionHint').textContent=active?(active.mode===jewelrySlot?'선택 슬롯: 쥬얼리 (아바타/캐릭터 공용)':'선택 슬롯: '+active.mode+' · '+active.slot+' (모드 불일치 시 적용X)'):'장착 대상: '+targetClothingMode+' · 슬롯 우클릭: 해제';$('unequip').textContent=active?.slot===miscSlot?'기타 장착 목록 / 해제':'선택 슬롯 해제';$('unequip').disabled=!active||(active.slot===miscSlot?!miscEntries().length:!entryAt(active.mode,active.slot));if(active?.slot===miscSlot)$('selectionHint').textContent='기타 (아바타/캐릭터 공용) · 여러 개 장착 가능 · 클릭하여 개별 해제';let nav=clear('categoryTabs');for(let n of ['',...allSlots]){let b=btn(n||'전체',()=>{selectedPart=n;active=null;page=1;renderEquip();renderPicker();},n===slot?'active':'');b.setAttribute('aria-pressed',String(n===slot));nav.append(b);}if(!count)root.append(el('p','empty-state',slot===jewelrySlot&&!items.some(i=>i.slot===jewelrySlot)?'아직 등록된 쥬얼리 아이템이 없음.':'조건에 맞는 아이템이 없어. 검색 조건을 변경해 줘.'));for(const i of list.slice((page-1)*16,page*16)){let targetMode=targetModeFor(i),equipped=state().equipped.some(e=>e.id===i.id&&e.mode===targetMode),cosmetic=equipmentMode(i)!==targetMode,b=btn('',()=>choose(i),'item'+(equipped?' equipped':'')+(cosmetic?' cosmetic':''));b.setAttribute('data-item-id',i.id);if(!genderOK(i,state().characterId)){b.setAttribute('aria-disabled','true');b.classList.add('restricted-item');}b.setAttribute('aria-label',i.name+' '+i.mode);bindItemTip(b,i,targetMode);b.append(el('span','mode-tag',equipmentMode(i)),icon(i,i.slot),el('b','itemname',i.name));if(equipped&&cosmetic)b.querySelector('.mode-tag').append(el('span','not-applied',' · 적용X'));b.setAttribute('aria-pressed',String(equipped));b.setAttribute('aria-label',i.name+' · '+targetMode+' · '+(equipped?'장착 해제':'장착')+(cosmetic?' · 능력치 적용X':''));markAvatarItem(b,i);const rules=itemSets(i),card=el('div','item-card'+(rules.length?' has-set':''));card.append(b);
- if(rules.length){const on=rules.some(r=>activeSets().includes(r.id));const action=on?'세트 해제':'세트 착용',setButton=btn(action,()=>chooseWholeSet(i),'set-equip-button'+(on?' active-set':''));setButton.setAttribute('aria-label',i.name+' '+action);setButton.title=rules.map(r=>byId[r.id]?.name||r.id).join(' / ');card.append(setButton);}
- root.append(card);}let pg=clear('pages'),groupSize=9,start=Math.floor((page-1)/groupSize)*groupSize+1,end=Math.min(max,start+groupSize-1);let go=n=>{page=Math.min(max,Math.max(1,n));renderPicker();};const step=(label,delta,desc,disabled)=>{const b=btn(label,()=>go(page+delta),'',disabled);b.title=desc;b.setAttribute('aria-label',desc);pg.append(b);};pg.setAttribute('aria-label','아이템 페이지 이동');step('«',-groupSize,'이전 9페이지',page===1);step('‹',-1,'이전 페이지',page===1);for(let n=start;n<=end;n++){const b=btn(String(n),()=>go(n),n===page?'active':'');b.setAttribute('aria-label',n+' 페이지');if(n===page)b.setAttribute('aria-current','page');pg.append(b);}step('›',1,'다음 페이지',page===max);step('»',groupSize,'다음 9페이지',page===max);}
+function renderPicker(){hideItemTip();const activeSetIds=new Set(activeSets());let root=clear('items'),q=$('search').value.trim().toLowerCase(),slot=selectedPart,mode=$('modeFilter').value,grade=$('gradeFilter').value,stat=$('statFilter').value,score=i=>{const v=raw(itemStats(i),stat);return rageAreaFlags.has(stat)?Number(rageAreaActive(v)):v;};let list=items.filter(i=>(!active||validMode(i,active.mode))&&(!slot||i.slot===slot)&&(!mode||(mode==='기타'?i.slot===miscSlot||equipmentMode(i)==='기타':equipmentMode(i)===mode))&&(!grade||(grade==='__none'?!i.grade:i.grade===grade))&&(!stat||score(i)>0)&&(!q||(i.name+' '+i.id).toLowerCase().includes(q)));list.sort((a,b)=>(stat?score(b)-score(a):0)||b.id.localeCompare(a.id,undefined,{numeric:true}));let count=list.length,max=Math.max(1,Math.ceil(count/16));pickerMax=max;page=Math.min(max,Math.max(1,page));$('pickerCount').textContent=count+'개 아이템';$('pickerTitle').textContent=(slot?slot+' 장비':'전체 아이템')+' · '+(mode||'전체 모드');$('selectionHint').textContent=active?(active.mode===jewelrySlot?'선택 슬롯: 쥬얼리 (아바타/캐릭터 공용)':'선택 슬롯: '+active.mode+' · '+active.slot+' (모드 불일치 시 적용X)'):'장착 대상: '+targetClothingMode+' · 슬롯 우클릭: 해제';$('unequip').textContent=active?.slot===miscSlot?'기타 장착 목록 / 해제':'선택 슬롯 해제';$('unequip').disabled=!active||(active.slot===miscSlot?!miscEntries().length:!entryAt(active.mode,active.slot));if(active?.slot===miscSlot)$('selectionHint').textContent='기타 (아바타/캐릭터 공용) · 여러 개 장착 가능 · 클릭하여 개별 해제';let nav=clear('categoryTabs');for(let n of ['',...allSlots]){let b=btn(n||'전체',()=>{selectedPart=n;active=null;page=1;renderEquip();renderPicker();},n===slot?'active':'');b.setAttribute('aria-pressed',String(n===slot));nav.append(b);}if(!count)root.append(el('p','empty-state',slot===jewelrySlot&&!items.some(i=>i.slot===jewelrySlot)?'아직 등록된 쥬얼리 아이템이 없음.':'조건에 맞는 아이템이 없어. 검색 조건을 변경해 줘.'));for(const i of list.slice((page-1)*16,page*16)){let targetMode=targetModeFor(i),equipped=state().equipped.some(e=>e.id===i.id&&e.mode===targetMode),cosmetic=equipmentMode(i)!==targetMode,b=btn('',()=>choose(i,'equip'),'item'+(equipped?' equipped':'')+(cosmetic?' cosmetic':''));b.setAttribute('data-item-id',i.id);if(equipped)b.setAttribute('aria-disabled','true');if(!genderOK(i,state().characterId)){b.setAttribute('aria-disabled','true');b.classList.add('restricted-item');}b.setAttribute('aria-label',i.name+' '+i.mode);bindItemTip(b,i,targetMode,500);b.append(el('span','mode-tag',equipmentMode(i)),icon(i,i.slot),el('b','itemname',i.name));if(equipped&&cosmetic)b.querySelector('.mode-tag').append(el('span','not-applied',' · 적용X'));b.setAttribute('aria-pressed',String(equipped));b.setAttribute('aria-label',i.name+' · '+targetMode+' · '+(equipped?'사용중':'장착')+(cosmetic?' · 능력치 적용X':''));markAvatarItem(b,i);const rules=itemSets(i),card=el('div','item-card'+(rules.length?' has-set':''));card.append(b);
+ const actions=el('div','item-actions'),canEquip=validMode(i,targetMode)&&genderOK(i,state().characterId);
+ const equipButton=btn(equipped?'사용중':'착용',()=>choose(i,'equip'),'item-equip-button'+(equipped?' in-use':''),equipped||!canEquip);
+ equipButton.setAttribute('aria-label',i.name+' '+(equipped?'사용중':'착용')+' · '+targetMode);actions.append(equipButton);
+ if(rules.length){const on=rules.filter(r=>activeSetIds.has(r.id)).length;const allOn=on===rules.length;const action=allOn?'세트 해제':on?'세트 선택':'세트 착용',setButton=btn(action,()=>chooseWholeSet(i),'set-equip-button'+(allOn?' active-set':''));setButton.setAttribute('aria-label',i.name+' '+action);setButton.title=rules.map(r=>byId[r.id]?.name||r.id).join(' / ');actions.append(setButton);}
+ const releaseButton=btn('해제',()=>choose(i,'release'),'item-release-button',!equipped);
+ releaseButton.setAttribute('aria-label',i.name+' 해제 · '+targetMode);actions.append(releaseButton);
+ card.append(actions);root.append(card);}let pg=clear('pages'),groupSize=9,start=Math.floor((page-1)/groupSize)*groupSize+1,end=Math.min(max,start+groupSize-1);let go=n=>{page=Math.min(max,Math.max(1,n));renderPicker();};const step=(label,delta,desc,disabled)=>{const b=btn(label,()=>go(page+delta),'',disabled);b.title=desc;b.setAttribute('aria-label',desc);pg.append(b);};pg.setAttribute('aria-label','아이템 페이지 이동');step('«',-groupSize,'이전 9페이지',page===1);step('‹',-1,'이전 페이지',page===1);for(let n=start;n<=end;n++){const b=btn(String(n),()=>go(n),n===page?'active':'');b.setAttribute('aria-label',n+' 페이지');if(n===page)b.setAttribute('aria-current','page');pg.append(b);}step('›',1,'다음 페이지',page===max);step('»',groupSize,'다음 9페이지',page===max);}
 
 // Coordinates follow the in-game tree; connectors are visual, not prerequisites.
 const guildPositions={양동이감소:[1,1],빨구:[2,1],대시포션:[1,3],쟁반:[2,3],부두:[1,5],에어백군:[2,5],추대:[1,7],펭귄패널티:[3,3],닭방:[3,5],분변감:[4,3],수속:[5,2],넘감:[5,4],탈진감소:[4,5],대시발판:[5,6]};
@@ -615,13 +676,14 @@ function renderGuild(){
 function renderAbilityBubble(){const root=clear('abilityBubble');const aid=state().equipped.find(e=>e.mode==='어빌리티'&&applies(e));const item=aid?byId[aid.id]:null;if(!item){const box=el('div','bubble-empty','장착한 어빌리티의 이름과 능력치가 여기에 표시됨.');root.append(box);root.title='';return;}const content=el('div','bubble-content');content.tabIndex=0;content.setAttribute('aria-label','장착 어빌리티 상세 능력치');content.append(el('div','bubble-name',item.name), el('div','bubble-stats', Object.entries(itemStats(item)).map(([k,v])=>statDetailDisplay(k,v)).join('\n')||'등록된 능력치 없음'));root.append(content);root.title=item.name+' | '+Object.entries(itemStats(item)).map(([k,v])=>statDetailDisplay(k,v)).join(' · ');}
 
 let resultCategory='달리기', spCategory='달리기', guildCategory='달리기';
-let hideInactive=true;
+let hideInactive=true,setOnly=false;
+$('setOnlyToggle').onclick=()=>{setOnly=!setOnly;abilityPage=0;renderResult(stats());};
 function hideResultStat(k,v){if(!hideInactive)return false;if(rageAreaFlags.has(k))return !rageAreaActive(v);const unit=String(DB.statUnits?.[k]||'').trim().toLowerCase();return k==='착판증'||unit==='boolean'?!v:Number(statNumber(k,v))===0;}
 $('showInactiveToggle').onchange=()=>{hideInactive=!$('showInactiveToggle').checked;abilityPage=0;renderResult(stats());};
 function categoryTabs(id,labels,selected,select){const root=clear(id);for(const label of labels){const b=btn(label,()=>select(label),selected===label?'active':'');b.setAttribute('aria-pressed',String(selected===label));b.dataset.category=label;root.append(b);}}
 function setSkillBlank(id,blank){const e=$(id);e.dataset.inactive=String(blank);e.inert=blank;e.setAttribute('aria-hidden',String(blank));}
 function renderSkillTabs(){categoryTabs('spTabs',['달리기','성장','어썰트&협동'],spCategory,k=>{spCategory=k;renderSP();renderSkillTabs();});categoryTabs('guildTabs',['성장','달리기','협동'],guildCategory,k=>{guildCategory=k;renderGuild();renderSkillTabs();});}
-function renderResult(s){const root=clear('result'),c=caps(s),p=state();categoryTabs('resultTabs',['달리기','성장','협동','어썰트'],resultCategory,k=>{resultCategory=k;abilityPage=0;renderResult(s);});let rows=[];const line=(text,cls='',title='',k)=>{if(k==='전용 이펙트 발생'||(k&&hideResultStat(k,raw(s,k))))return;rows.push({text,cls,title});};const val=(k,limit)=>limit===undefined?raw(s,k):Math.min(limit,raw(s,k));const add=(label,k,unit='%',cls='',limit)=>line((label.startsWith('ㄴ')?'ㄴ':'')+statLabel(k)+' +'+statNumber(k,val(k,limit))+(DB.statUnits?.[k]??unit),cls,limit!==undefined&&raw(s,k)>limit?'원래 합계 '+fmt(raw(s,k))+unit+' · 상한 '+limit+unit:'',k);const sub=(label,k,unit='')=>add('ㄴ'+label,k,unit,'sky sub');const capLine=(n,k)=>line('ㄴ(최대 제한 '+n+'%)','red sub','',k);
+function renderResult(s){const root=clear('result'),c=caps(s),p=state();$('setOnlyToggle').setAttribute('aria-pressed',String(setOnly));$('resultTabs').hidden=setOnly;if(setOnly){renderSetOnly(s);return;}categoryTabs('resultTabs',['달리기','성장','협동','어썰트'],resultCategory,k=>{resultCategory=k;abilityPage=0;renderResult(s);});let rows=[];const line=(text,cls='',title='',k)=>{if(k==='전용 이펙트 발생'||(k&&hideResultStat(k,raw(s,k))))return;rows.push({text,cls,title});};const val=(k,limit)=>limit===undefined?raw(s,k):Math.min(limit,raw(s,k));const add=(label,k,unit='%',cls='',limit)=>line((label.startsWith('ㄴ')?'ㄴ':'')+statLabel(k)+' +'+statNumber(k,val(k,limit))+(DB.statUnits?.[k]??unit),cls,limit!==undefined&&raw(s,k)>limit?'원래 합계 '+fmt(raw(s,k))+unit+' · 상한 '+limit+unit:'',k);const sub=(label,k,unit='')=>add('ㄴ'+label,k,unit,'sky sub');const capLine=(n,k)=>line('ㄴ(최대 제한 '+n+'%)','red sub','',k);
 if(DB.statNames.includes('게임 시작시 일정시간 무적'))line(statDisplay('게임 시작시 일정시간 무적',raw(s,'게임 시작시 일정시간 무적')),'start-invincible','','게임 시작시 일정시간 무적');
 line(statLabel('착판증')+' '+(raw(s,'착판증')?'O':'X'),'sky','','착판증');add('착지대시 성공 지속시간 증가','착지증','','sky');
 for(let i=0;i<4;i++){const k=baseNames[i],v=raw(s,k);line(k+' '+statValueText(k,v),'','캐릭터 기본 분배 '+p.base[i]+' + 기타 '+fmt(raw(s,k)-p.base[i])+' · 실제 적용 상한 '+c[i]+' (중앙에는 상한 적용 전 합계 표시)',''+k);if(i===0)sub('최고속도 최대값','최속최대');if(i===1)sub('가속도 최대값','가속최대');if(i===2)sub('밀치기 저항','밀저','%');if(i===3)sub('컨트롤 최대값','컨최대');}
@@ -629,7 +691,32 @@ add('수영 최고속도 증가','수속','');add('대시 최고속도 증가','
 // Preserve unlisted DB abilities when nonzero, after the requested display order.
 for(const k of ['대시회복','도마뱀'])if(DB.statNames.includes(k))add(k,k);
 for(const k of ['착지대시 성공 시 이펙트 발생','전용 발자국 이펙트 발생',...DB.statNames.filter(k=>k.includes('스킨 변경'))])if(DB.statNames.includes(k))line(statDisplay(k,raw(s,k)),k.includes('스킨 변경')?'pink':'sky','',k);
-if(resultCategory!=='달리기'){rows=[];for(const [j,k] of (DB.statCategories[resultCategory]||[]).entries()){const cls=resultCategory==='성장'?(j<3||k==='행운'?'growth-green':j<=(DB.statCategories['성장'].indexOf('EXP 2배 획득 확률'))?'growth-gold':'result-white'):resultCategory==='협동'?(j<8?'combat-red':''):k==='대박 보상'?'growth-gold':k==='마법력'?'sky':'combat-red';const capped=k==='분노 시 공격 속도 증가';line(statDisplay(k,capped?Math.min(4,raw(s,k)):raw(s,k)),cls,capped&&raw(s,k)>4?'원래 합계 '+statNumber(k,raw(s,k))+' · 상한 4':'',k);if(capped)line('ㄴ(최대 제한 4)','combat-red sub','',k);}}const n=Math.max(1,Math.ceil(rows.length/15));abilityPage=Math.max(0,Math.min(n-1,abilityPage));for(const r of rows.slice(abilityPage*15,(abilityPage+1)*15)){let node=el('div','ability-row '+r.cls,r.text);if(r.title)node.title=r.title;root.append(node);}const pg=clear('abilityPages');pg.dataset.inactive=String(rows.length===0);pg.inert=rows.length===0;const prev=btn('‹',()=>{abilityPage--;renderResult(s);},'',abilityPage===0),next=btn('›',()=>{abilityPage++;renderResult(s);},'',abilityPage===n-1);prev.setAttribute('aria-label','이전 능력치 페이지');next.setAttribute('aria-label','다음 능력치 페이지');pg.append(prev,el('span','',(abilityPage+1)+' / '+n),next);}
+if(resultCategory!=='달리기'){rows=[];for(const [j,k] of (DB.statCategories[resultCategory]||[]).entries()){const cls=resultCategory==='성장'?(j<3||k==='행운'?'growth-green':j<=(DB.statCategories['성장'].indexOf('EXP 2배 획득 확률'))?'growth-gold':'result-white'):resultCategory==='협동'?(j<8?'combat-red':''):k==='대박 보상'?'growth-gold':k==='마법력'?'sky':'combat-red';const capped=k==='분노 시 공격 속도 증가';line(statDisplay(k,capped?Math.min(4,raw(s,k)):raw(s,k)),cls,capped&&raw(s,k)>4?'원래 합계 '+statNumber(k,raw(s,k))+' · 상한 4':'',k);if(capped)line('ㄴ(최대 제한 4)','combat-red sub','',k);}}const pages=[];for(let pos=0;pos<rows.length;pos+=15)pages.push(rows.slice(pos,pos+15));renderAbilityPages(pages,s);}
+
+function renderAbilityPages(pages,s){
+ const root=clear('result'),n=Math.max(1,pages.length);abilityPage=Math.max(0,Math.min(n-1,abilityPage));
+ for(const r of pages[abilityPage]||[]){const node=el('div','ability-row '+(r.cls||''),r.text);if(r.title)node.title=r.title;root.append(node);}
+ root.scrollTop=0;const pg=clear('abilityPages');pg.dataset.inactive=String(pages.length===0);pg.inert=pages.length===0;
+ const prev=btn('‹',()=>{abilityPage--;renderResult(s);},'',abilityPage===0),next=btn('›',()=>{abilityPage++;renderResult(s);},'',abilityPage===n-1);
+ prev.setAttribute('aria-label','이전 능력치 페이지');next.setAttribute('aria-label','다음 능력치 페이지');pg.append(prev,el('span','',(abilityPage+1)+' / '+n),next);
+}
+function renderSetOnly(s){
+ const ids=activeSets(),pages=[];let rows=[];
+ const flush=()=>{if(rows.length){pages.push(rows);rows=[];}};
+ if(!ids.length){renderAbilityPages([[{text:'현재 적용 중인 세트 효과가 없음.',cls:'set-empty'}]],s);return;}
+ rows.push({text:'발동 중 세트 '+ids.length+'개',cls:'set-summary'});
+ for(const id of ids){
+  const i=byId[id],r=setRules.find(r=>r.id===id),name=i.name+(r?.mode?' · '+r.mode:'');
+  const entries=Object.entries(itemStats(i)).filter(([k,v])=>!hideResultStat(k,v));
+  if(rows.length>=14)flush();
+  rows.push({text:name,cls:'set-heading',title:i.name});
+  for(const [k,v] of entries){
+   if(rows.length>=15){flush();rows.push({text:name+' (계속)',cls:'set-heading',title:i.name});}
+   rows.push({text:statDetailDisplay(k,v),cls:tipColor(k)});
+  }
+ }
+ flush();renderAbilityPages(pages,s);
+}
 
 const charTip=el('div','char-tooltip');charTip.hidden=true;charTip.setAttribute('role','tooltip');charTip.id='charTip';document.body.append(charTip);
 function hideCharTip(){charTip.hidden=true;}
@@ -638,12 +725,27 @@ function renderCharacters(){hideCharTip();const tabs=clear('charTabs'), grid=cle
 window.addEventListener('resize',hideCharTip);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideCharTip();});
 
 
-function renderActiveSets(){const root=clear('activeSetList'),ids=activeSets();$('activeSetCount').textContent=ids.length+'개';if(!ids.length){root.append(el('div','set-empty','현재 적용 중인 세트 효과가 없음.'));return;}for(const id of ids){const i=byId[id],box=el('div','live-set');box.append(el('strong','',i.name));for(const [k,v] of Object.entries(i.stats))box.append(el('div','set-stat',statDetailDisplay(k,v)));root.append(box);}}
 const itemTip=el('div','char-tooltip item-tooltip');itemTip.hidden=true;itemTip.id='itemTip';itemTip.setAttribute('role','tooltip');document.body.append(itemTip);
-function hideItemTip(){itemTip.hidden=true;}
+let itemTipTimer=null,itemTipAnchor=null;
+function hideItemTip(){
+ if(itemTipTimer!==null)clearTimeout(itemTipTimer);
+ itemTipTimer=null;itemTipAnchor=null;itemTip.hidden=true;
+}
+function scheduleItemTip(i,b,targetMode,delay){
+ if(itemTipAnchor===b)return;
+ hideItemTip();itemTipAnchor=b;
+ const reveal=()=>{itemTipTimer=null;if(itemTipAnchor===b&&b.isConnected)showItemTip(i,b,targetMode);};
+ if(delay>0)itemTipTimer=setTimeout(reveal,delay);else reveal();
+}
 function tipColor(k){if(k.includes('스킨 변경'))return 'pink';if(k==='탈진 시 분노게이지 회복 확률'||k==='게임 시작시 일정시간 무적')return '';return ({red:'combat-red',green:'growth-green',yellow:'growth-gold',cyan:'sky',pink:'pink'})[DB.statColors?.[k]]||'';}
 function showItemTip(i,b,targetMode){const effective=new Set(effectiveIds(state())),activeIds=new Set(activeSets());itemTip.replaceChildren(el('strong','',i.name),el('div','tip-meta',equipmentMode(i)+' · '+(i.grade||'등급 없음')+(i.extra?' · 추가 점유 '+i.extra:'')));if(restrictionTokens(i).length)itemTip.append(el('div','tip-note', '장착 가능: '+restrictionLabel(i)+(genderOK(i,state().characterId)?'':' · 현재 캐릭터 장착 불가')));if(equipmentMode(i)!==targetMode)itemTip.append(el('div','tip-note','선택 위치: '+targetMode+' · 적용X (외형만 장착, 능력치 미적용)'));for(const [k,v] of Object.entries(i.stats))itemTip.append(el('div','tip-stat '+tipColor(k),statDetailDisplay(k,v)));for(const p of (DB.periods||[]).filter(p=>p.id===i.id)){const on=periodEnabled&&periodValid(p);itemTip.append(el('div','period-note',(p.event||'기간제 능력치')+' · '+p.start+' ~ '+p.end+' · '+(on?'적용 가능':'미적용')));for(const [k,v] of Object.entries(p.stats))itemTip.append(el('div','tip-stat '+(on?tipColor(k):'off'),statDetailDisplay(k,v)));}for(const r of setRules.filter(r=>r.ids.includes(i.id))){const effective=setEquippedIds(r);const box=el('div','tip-set'),on=activeIds.has(r.id);box.append(el('strong','',byId[r.id].name+(r.mode?' ['+r.mode+' 모드]':'')),el('div',on?'on':'off',on?'현재 발동 중':'현재 미발동'));const n=r.ids.filter(id=>effective.has(id)).length;box.append(el('div','tip-meta','구성품 ('+n+'/'+r.ids.length+')'));for(const id of r.ids){const equipped=effective.has(id);box.append(el('div','tip-member '+(equipped?'on':'off'),(equipped?'✓ ':'○ ')+(byId[id]?.name||id)));}const bonus=el('div','tip-bonus '+(on?'on':'off'));bonus.append(el('b','','세트 장착 시 추가 능력치'));for(const [k,v] of Object.entries(byId[r.id].stats))bonus.append(el('div',tipColor(k),statDetailDisplay(k,v)));box.append(bonus);itemTip.append(box);}itemTip.hidden=false;const r=b.getBoundingClientRect(),w=itemTip.offsetWidth,h=itemTip.offsetHeight;let x=r.right+7;if(x+w>innerWidth-6)x=r.left-w-7;let y=r.top;if(x<6){x=Math.max(6,Math.min(r.left,innerWidth-w-6));y=r.bottom+7;if(y+h>innerHeight-6)y=r.top-h-7;}itemTip.style.left=Math.max(6,Math.min(x,innerWidth-w-6))+'px';itemTip.style.top=Math.max(6,Math.min(y,innerHeight-h-6))+'px';}
-function bindItemTip(b,i,targetMode){b.setAttribute('aria-describedby','itemTip');b.addEventListener('mouseenter',()=>showItemTip(i,b,targetMode));b.addEventListener('mouseleave',hideItemTip);b.addEventListener('focus',()=>showItemTip(i,b,targetMode));b.addEventListener('blur',hideItemTip);}
+function bindItemTip(b,i,targetMode,delay=0){
+ b.setAttribute('aria-describedby','itemTip');
+ const enter=()=>scheduleItemTip(i,b,targetMode,delay);
+ const leave=()=>{if(itemTipAnchor===b)hideItemTip();};
+ b.addEventListener('mouseenter',enter);b.addEventListener('mouseleave',leave);
+ b.addEventListener('focus',enter);b.addEventListener('blur',leave);
+}
 window.addEventListener('resize',hideItemTip);window.addEventListener('scroll',hideItemTip,true);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideItemTip();});
 
 const legacyShareSchema={"sp":["대최증","추대","닭방","추진력","1횦","넘감","펭귄패널티","분변감","탈진감소","밀저","판당 최대 획득 경험치","보너스 EXP","보너스 TR","커플과 함께 달릴 시 보너스 EXP","커플과 함께 달릴 시 보너스 TR","협동맵 S랭크 클리어 시 EXP","공격력","크리티컬 데미지 1.5배 적용 확률","모든 보스 추가 데미지","분노 시 공격력 증가","크리티컬 추가 데미지","크리티컬","생명력","방어력"],"guild":["양동이감소","빨구","쟁반","대시포션","부두","에어백군","추대","펭귄패널티","닭방","분변감","수속","넘감","탈진감소","대시발판","보너스 TR","보너스 EXP","커플과 함께 달릴 시 보너스 EXP","협동맵 A랭크 이상 클리어 시 EXP","판당 최대 획득 경험치","획득 TR의 n%를 EXP로 추가 획득","획득 EXP의 n%를 TR로 추가 획득","방어력","공격력","분노 시 공격력 증가","생명력","크리티컬","크리티컬 추가 데미지","크리티컬 데미지 1.5배 적용 확률","인간형 보스 추가 데미지","인간형 보스 필살기 1회 회피 확률","기계형 보스 추가 데미지","기계형 보스 필살기 1회 회피 확률","동물형 보스 추가 데미지","동물형 보스 필살기 1회 회피 확률"]};
@@ -780,7 +882,7 @@ readPresets();renderPresetSlots(true);presetStatus();
 $('presetSave').onclick=savePreset;$('presetLoad').onclick=loadPreset;$('presetDelete').onclick=deletePreset;
 $('presetName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();savePreset();}});
 
-function render(){$('dbinfo').textContent='아이템 '+items.length+'개 · 캐릭터 '+characters.length+'명';const s=stats();renderBase(s);renderSP();renderGuild();renderSkillTabs();renderCharacters();renderEquip();renderAbilityBubble();renderResult(s);renderActiveSets();renderPicker();}
+function render(){$('dbinfo').textContent='아이템 '+items.length+'개 · 캐릭터 '+characters.length+'명';const s=stats();renderBase(s);renderSP();renderGuild();renderSkillTabs();renderCharacters();renderEquip();renderAbilityBubble();renderResult(s);renderPicker();}
 let pickerMax=1,wheelSum=0,wheelLast=0,wheelTurn=0;
 document.querySelector('.inventory').addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||!e.deltaY)return;e.preventDefault();const now=performance.now(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?160:1);if(now-wheelLast>220||Math.sign(delta)!==Math.sign(wheelSum))wheelSum=0;wheelLast=now;wheelSum+=delta;if(Math.abs(wheelSum)<25||now-wheelTurn<180)return;const next=Math.max(1,Math.min(pickerMax,page+Math.sign(wheelSum)));wheelSum=0;if(next!==page){wheelTurn=now;page=next;renderPicker();}},{passive:false});
 setupFilters();$('filterReset').onclick=resetPickerFilters;$('search').oninput=()=>{page=1;renderPicker();};$('searchForm').onsubmit=e=>{e.preventDefault();page=1;renderPicker();};for(const id of ['modeFilter','gradeFilter','statFilter'])$(id).onchange=()=>{page=1;renderPicker();};$('unequip').onclick=()=>{if(!active)return;if(active.slot===miscSlot){showMiscList();return;}const entry=entryAt(active.mode,active.slot);state().equipped=state().equipped.filter(e=>e!==entry);render();};$('reset').onclick=()=>{if(confirm('장착 아이템을 모두 해제할까요?')){state().equipped=[];abilityPage=0;shareStatus('');render();}};$('spReset').onclick=()=>{state().sp=Array(spDefs.length).fill(0);render();};$('guildReset').onclick=()=>{for(const i of guildIndices(guildCategory))state().guild[i]=0;render();};$('guildMax').onclick=()=>{for(const i of guildIndices(guildCategory))state().guild[i]=4;render();};render();
